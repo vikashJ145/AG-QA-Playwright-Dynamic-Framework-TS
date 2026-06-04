@@ -15,6 +15,7 @@ export class HomePage {
     private subjectInput: Locator;
     private messageInput: Locator;
     private submitButton: Locator;
+    private cartButton: Locator;
     private contactSuccessMessage: Locator;
 
     constructor(private page: Page) {
@@ -32,6 +33,7 @@ export class HomePage {
         this.subjectInput = page.locator('[data-qa="subject"]');
         this.messageInput = page.locator('[data-qa="message"]');
         this.submitButton = page.locator('[data-qa="submit-button"]');
+        this.cartButton = page.getByRole('link', { name: 'Cart' });
         this.contactSuccessMessage = page.getByText('Success! Your details have been submitted successfully.');
     }
 
@@ -107,5 +109,9 @@ export class HomePage {
     async verifyContactSuccessMessage() {
         const successMessageLocator = this.contactSuccessMessage.first();
         await expect(successMessageLocator).toBeVisible();
+    }
+
+    async clickCart() {
+        await this.cartButton.click();
     }
 }

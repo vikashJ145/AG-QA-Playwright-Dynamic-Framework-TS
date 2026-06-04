@@ -2,7 +2,6 @@ import { expect, Locator, Page } from '@playwright/test';
 
 export class ProductsPage {
 
-    private allProductsTitle: Locator;
     private searchInput: Locator;
     private searchButton: Locator;
     private searchedProductsTitle: Locator;
@@ -16,15 +15,19 @@ export class ProductsPage {
     private productAvailability: Locator;
     private productCondition: Locator;
     private productBrand: Locator;
+    private firstProduct: Locator;
+    private secondProduct: Locator;
+    private firstAddToCartButton: Locator;
+    private secondAddToCartButton: Locator;
+    private continueShoppingButton: Locator;
+    private viewCartButton: Locator;
 
     constructor(private page: Page) {
-        this.allProductsTitle = page.locator('.title.text-center');
         this.searchInput = page.locator("//input[@id='search_product']");
         this.searchButton = page.locator("//button[@id='submit_search']");
         this.searchedProductsTitle = page.getByText('Searched Products');
         this.productCards = page.locator('.features_items .product-image-wrapper');
         this.productsButton = page.getByRole('link', { name: 'Products' });
-        this.allProductsTitle = page.locator('.title.text-center');
         this.productList = page.locator('.features_items .product-image-wrapper');
         this.firstViewProductButton = page.locator('a[href*="/product_details/"]').first();
         this.productName = page.locator("//h2[text()='Blue Top']");
@@ -33,6 +36,12 @@ export class ProductsPage {
         this.productAvailability = page.getByText('Availability: In Stock');
         this.productCondition = page.getByText('Condition: New');
         this.productBrand = page.getByText("Brand: Polo");
+        this.firstProduct = page.locator('.product-image-wrapper').nth(0);
+        this.secondProduct = page.locator('.product-image-wrapper').nth(1);
+        this.firstAddToCartButton = page.locator('.product-overlay .add-to-cart').nth(0);
+        this.secondAddToCartButton = page.locator('.product-overlay .add-to-cart').nth(1);
+        this.continueShoppingButton = page.locator('button[data-dismiss="modal"]');
+        this.viewCartButton = page.getByRole('link', { name: 'View Cart' });
     }
 
     async verifyAllProductsPage() {
@@ -75,5 +84,23 @@ export class ProductsPage {
         await expect(this.productAvailability).toBeVisible();
         await expect(this.productCondition).toBeVisible();
         await expect(this.productBrand).toBeVisible();
+    }
+
+    async addFirstProductToCart() {
+        await this.firstProduct.hover();
+        await this.firstAddToCartButton.click();
+    }
+
+    async clickContinueShopping() {
+        await this.continueShoppingButton.click();
+    }
+
+    async addSecondProductToCart() {
+        await this.secondProduct.hover();
+        await this.secondAddToCartButton.click();
+    }
+
+    async clickViewCart() {
+        await this.viewCartButton.click();
     }
 }
