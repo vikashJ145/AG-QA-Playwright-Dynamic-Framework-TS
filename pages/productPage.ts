@@ -27,6 +27,7 @@ export class ProductPage {
     private poloBrand: Locator;
     private poloProduct: Locator;
     private madameBrand: Locator;
+    private allProducts: Locator;
 
     constructor(private page: Page) {
         this.searchInput = page.locator("//input[@id='search_product']");
@@ -52,12 +53,13 @@ export class ProductPage {
         this.addToCartButton = page.getByRole('button', { name: 'Add to cart' });
         this.brandTitle = page.getByRole('heading', { name: 'Brands' });
         this.poloBrand = page.locator('//a[@href="/brand_products/Polo"]');
-        this.poloProduct = page.locator('//h2[contains(text(),"Brand - Polo Products")]')
+        this.poloProduct = page.locator('//h2[contains(text(),"Brand - Polo Products")]');
         this.madameBrand = page.locator('//a[@href="/brand_products/Madame"]');
+        this.allProducts = page.locator('//h2[text()="All Products"]');
     }
 
     async verifyAllProductsPage() {
-        await expect(this.page).toHaveURL(/products/);
+        await expect(this.allProducts).toBeVisible();
     }
 
     async searchProduct(productName: string) {

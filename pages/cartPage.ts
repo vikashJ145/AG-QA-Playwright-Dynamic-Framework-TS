@@ -52,11 +52,20 @@ export class CartPage {
         await expect(this.productPrices.nth(1)).toBeVisible();
     }
 
-    async verifyProductQuantities(quantity: string) {
-        await expect(this.productQuantity).toHaveText(quantity);
-        // await expect(this.productQuantity.first()).toContainText('1');
-        // await expect(this.productQuantity.nth(1)).toContainText('1');
+    async verifyProductQuantities(expectedQuantity: string) {
+        const count = await this.productQuantity.count();
+
+        for (let i = 0; i < count; i++) {
+            await expect(this.productQuantity.nth(i))
+                .toContainText(expectedQuantity);
+        }
     }
+
+    // async verifyProductQuantities() {
+    //     // await expect(this.productQuantity).toHaveText(quantity);
+    //     await expect(this.productQuantity.first()).toContainText('1');
+    //     await expect(this.productQuantity.nth(1)).toContainText('1');
+    // }
 
     async verifyProductTotalPrices() {
         await expect(this.totalPrice.first()).toBeVisible();

@@ -28,6 +28,8 @@ export class HomePage {
     private addToCart: Locator;
     private viewCart: Locator;
     private productAddedToTheCart: Locator;
+    private testCasesTitle: Locator;
+    private addedLabel: Locator;
 
 
     constructor(private page: Page) {
@@ -57,12 +59,24 @@ export class HomePage {
         this.recommendedItemsText = page.getByText('recommended items');
         this.addToCart = page.locator("(//h2[text()='recommended items']/..//a[text()='Add to cart'])[4]");
         this.viewCart = page.locator("//u[text()='View Cart']");
-        this.productAddedToTheCart = page.locator('//td[@class="cart_description"]//a[text()="Stylish Dress"]')
+        this.productAddedToTheCart = page.locator('//td[@class="cart_description"]//a[text()="Stylish Dress"]');
+        this.testCasesTitle = page.locator('//b[text()="Test Cases"]');
+        this.addedLabel = page.getByText('Added!');
     }
 
-    async navigate() {
-        console.log(process.env.BASE_URL);
-        await this.page.goto('/');
+    async navigate(url: string = '/') {
+        for (let i = 1; i <= 3; i++) {
+            try {
+                await this.page.goto(url, {
+                    waitUntil: 'domcontentloaded',
+                    timeout: 60000
+                });
+
+                return;
+            } catch (error) {
+                if (i === 3) throw error;
+            }
+        }
     }
 
     async verifyHomePage() {
@@ -78,7 +92,7 @@ export class HomePage {
     }
 
     async verifyTestCasesPage() {
-        await expect(this.page).toHaveURL(/test_cases/);
+        await expect(this.testCasesTitle).toBeVisible();
     }
 
     async scrollToFooter() {
@@ -127,7 +141,6 @@ export class HomePage {
         const dialog = await this.page.waitForEvent('dialog');
         console.log('Popup Message:', dialog.message());
         await dialog.accept();
-
     }
 
     async verifyContactSuccessMessage() {
@@ -179,7 +192,15 @@ export class HomePage {
         await this.viewCart.click();
     }
 
+    async verifyViewCart() {
+        await expect(this.viewCart).toBeVisible();
+    }
+
     async verifyProductIsAddedToCart() {
         await expect(this.productAddedToTheCart).toBeVisible();
+    }
+
+    async verifyAddedLabel() {
+        await expect(this.addedLabel).toBeVisible();
     }
 }

@@ -18,6 +18,6 @@ test('Add Products In Cart', async ({ page }) => {
     await productPage.clickViewCart();
     await cartPage.verifyBothProductsAddedToCart();
     await cartPage.verifyProductPrices();
-    await cartPage.verifyProductQuantities();
+    await cartPage.verifyProductQuantities('1');
     await cartPage.verifyProductTotalPrices();
 });
