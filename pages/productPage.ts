@@ -1,6 +1,6 @@
 import { expect, Locator, Page } from '@playwright/test';
 
-export class ProductsPage {
+export class ProductPage {
 
     private searchInput: Locator;
     private searchButton: Locator;
@@ -21,6 +21,12 @@ export class ProductsPage {
     private secondAddToCartButton: Locator;
     private continueShoppingButton: Locator;
     private viewCartButton: Locator;
+    private quantityInput: Locator;
+    private addToCartButton: Locator;
+    private brandTitle: Locator;
+    private poloBrand: Locator;
+    private poloProduct: Locator;
+    private madameBrand: Locator;
 
     constructor(private page: Page) {
         this.searchInput = page.locator("//input[@id='search_product']");
@@ -36,12 +42,18 @@ export class ProductsPage {
         this.productAvailability = page.getByText('Availability: In Stock');
         this.productCondition = page.getByText('Condition: New');
         this.productBrand = page.getByText("Brand: Polo");
+        this.quantityInput = page.locator('input[name="quantity"]');
         this.firstProduct = page.locator('.product-image-wrapper').nth(0);
         this.secondProduct = page.locator('.product-image-wrapper').nth(1);
         this.firstAddToCartButton = page.locator('.product-overlay .add-to-cart').nth(0);
         this.secondAddToCartButton = page.locator('.product-overlay .add-to-cart').nth(1);
         this.continueShoppingButton = page.locator('button[data-dismiss="modal"]');
         this.viewCartButton = page.getByRole('link', { name: 'View Cart' });
+        this.addToCartButton = page.getByRole('button', { name: 'Add to cart' });
+        this.brandTitle = page.getByRole('heading', { name: 'Brands' });
+        this.poloBrand = page.locator('//a[@href="/brand_products/Polo"]');
+        this.poloProduct = page.locator('//h2[contains(text(),"Brand - Polo Products")]')
+        this.madameBrand = page.locator('//a[@href="/brand_products/Madame"]');
     }
 
     async verifyAllProductsPage() {
@@ -102,5 +114,29 @@ export class ProductsPage {
 
     async clickViewCart() {
         await this.viewCartButton.click();
+    }
+
+    async updateQuantity(quantity: string) {
+        await this.quantityInput.fill(quantity);
+    }
+
+    async clickAddToCart() {
+        await this.addToCartButton.click();
+    }
+
+    async verifyBrandTitle() {
+        await expect(this.brandTitle).toBeVisible();
+    }
+
+    async clickPoloBrand() {
+        await this.poloBrand.click();
+    }
+
+    // async verifyPoloProducts() {
+    //     await expect(this.poloProduct).toBeVisible();
+    // }
+
+    async clickMadameBrand() {
+        await this.madameBrand.click();
     }
 }

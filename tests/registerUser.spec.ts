@@ -4,7 +4,7 @@ import { LoginPage } from '../pages/loginPage';
 import { SignupPage } from '../pages/signupPages';
 import { AccountPage } from '../pages/accountPages';
 import { registerUser } from '../test-data/registerUserData';
-import { generateEmail, generateInvalidEmail, generateInvalidPassword } from '../utils/randomData';
+import { generateEmail } from '../utils/randomData';
 
 
 test('Register User', async ({ page }) => {

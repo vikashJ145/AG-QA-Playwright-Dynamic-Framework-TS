@@ -17,6 +17,18 @@ export class HomePage {
     private submitButton: Locator;
     private cartButton: Locator;
     private contactSuccessMessage: Locator;
+    private categorySection: Locator;
+    private womenCategory: Locator;
+    private dressCategory: Locator;
+    private menCategory: Locator;
+    private tshirtsCategory: Locator;
+    private scrollUp: Locator;
+    private homePageText: Locator;
+    private recommendedItemsText: Locator;
+    private addToCart: Locator;
+    private viewCart: Locator;
+    private productAddedToTheCart: Locator;
+
 
     constructor(private page: Page) {
 
@@ -35,10 +47,22 @@ export class HomePage {
         this.submitButton = page.locator('[data-qa="submit-button"]');
         this.cartButton = page.getByRole('link', { name: 'Cart' });
         this.contactSuccessMessage = page.getByText('Success! Your details have been submitted successfully.');
+        this.categorySection = page.getByText('Category');
+        this.womenCategory = page.locator('//a[@href="#Women"]');
+        this.dressCategory = page.locator('//a[@href="/category_products/1"]');
+        this.menCategory = page.locator('//a[@href="#Men"]');
+        this.tshirtsCategory = page.locator('//a[@href="/category_products/3"]');
+        this.scrollUp = page.locator('//i[@class="fa fa-angle-up"]');
+        this.homePageText = page.locator('//img[@src="/static/images/home/logo.png"]');
+        this.recommendedItemsText = page.getByText('recommended items');
+        this.addToCart = page.locator("(//h2[text()='recommended items']/..//a[text()='Add to cart'])[4]");
+        this.viewCart = page.locator("//u[text()='View Cart']");
+        this.productAddedToTheCart = page.locator('//td[@class="cart_description"]//a[text()="Stylish Dress"]')
     }
 
     async navigate() {
-        await this.page.goto('https://automationexercise.com/');
+        console.log(process.env.BASE_URL);
+        await this.page.goto('/');
     }
 
     async verifyHomePage() {
@@ -113,5 +137,49 @@ export class HomePage {
 
     async clickCart() {
         await this.cartButton.click();
+    }
+
+    async verifyCategoriesVisible() {
+        await expect(this.categorySection).toBeVisible();
+    }
+
+    async clickWomenCategory() {
+        await this.womenCategory.click();
+    }
+
+    async clickDressCategory() {
+        await this.dressCategory.click();
+    }
+
+    async clickMenCategory() {
+        await this.menCategory.click();
+    }
+
+    async clickTshirtsCategory() {
+        await this.tshirtsCategory.click();
+    }
+
+    async clickScrollUpArrow() {
+        await this.scrollUp.click();
+    }
+
+    async verifyHomePageText() {
+        await expect(this.homePageText).toBeVisible();
+    }
+
+    async verifyRecommendedItemsText() {
+        await expect(this.recommendedItemsText).toBeVisible();
+    }
+
+    async clickAddToCart() {
+        await this.addToCart.click();
+    }
+
+    async clickViewCart() {
+        await this.viewCart.click();
+    }
+
+    async verifyProductIsAddedToCart() {
+        await expect(this.productAddedToTheCart).toBeVisible();
     }
 }

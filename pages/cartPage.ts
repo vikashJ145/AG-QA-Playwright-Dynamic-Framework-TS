@@ -11,6 +11,7 @@ export class CartPage {
     private productPrices: Locator;
     private productQuantity: Locator;
     private totalPrice: Locator;
+    private quantity: Locator;
 
     constructor(page: Page) {
         this.footer = page.locator('footer');
@@ -22,6 +23,7 @@ export class CartPage {
         this.productPrices = page.locator('.cart_price');
         this.productQuantity = page.locator('.cart_quantity');
         this.totalPrice = page.locator('.cart_total');
+        this.quantity = page.locator('.cart_quantity button');
     }
 
     async scrollToFooter() {
@@ -50,13 +52,18 @@ export class CartPage {
         await expect(this.productPrices.nth(1)).toBeVisible();
     }
 
-    async verifyProductQuantities() {
-        await expect(this.productQuantity.first()).toContainText('1');
-        await expect(this.productQuantity.nth(1)).toContainText('1');
+    async verifyProductQuantities(quantity: string) {
+        await expect(this.productQuantity).toHaveText(quantity);
+        // await expect(this.productQuantity.first()).toContainText('1');
+        // await expect(this.productQuantity.nth(1)).toContainText('1');
     }
 
     async verifyProductTotalPrices() {
         await expect(this.totalPrice.first()).toBeVisible();
         await expect(this.totalPrice.nth(1)).toBeVisible();
+    }
+
+    async verifyProductQuantity(expectedQuantity: string) {
+        await expect(this.quantity).toHaveText(expectedQuantity);
     }
 }
