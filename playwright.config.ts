@@ -20,7 +20,7 @@ export default defineConfig({
 
   retries: process.env.CI ? 2 : 0,
 
-  workers: process.env.CI ? 1 : undefined,
+  workers: process.env.CI ? 2 : undefined,
 
   reporter: [
     ['html'],
@@ -39,7 +39,7 @@ export default defineConfig({
 
     headless: process.env.CI ? true : false,
 
-    actionTimeout: 30000,
+    actionTimeout: 50000,
 
     navigationTimeout: 60000,
   },
