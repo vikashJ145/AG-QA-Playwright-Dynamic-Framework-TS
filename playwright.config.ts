@@ -37,7 +37,7 @@ export default defineConfig({
 
     video: 'retain-on-failure',
 
-    headless: false,
+    headless: process.env.CI ? true : false,
 
     actionTimeout: 30000,
 
