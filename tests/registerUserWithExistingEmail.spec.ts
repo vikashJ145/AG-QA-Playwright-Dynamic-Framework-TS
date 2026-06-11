@@ -12,6 +12,5 @@ test('Register User with Existing Email', async ({ page }) => {
     await homePage.clickSignupLogin();
     await loginPage.verifyNewUserSignupVisible();
     await loginPage.enterSignupDetails('Anuj Gupta', 'anuj101@gmail.com');
-    // await loginPage.clickSignupButton();
     await loginPage.verifyExistingEmailError();
 });
